@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FinCalc Engine — Motor de Cálculo Financiero</title>
+  <meta name="description" content="Simulador de préstamos, convertidor de tasas y calculadora de interés para Ingeniería Económica.">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="app-container">
+
+    <!-- ═══════════ HEADER ═══════════ -->
+    <header class="app-header">
+      <div class="app-header__icon">💹</div>
+      <h1 class="app-header__title">FinCalc Engine</h1>
+      <p class="app-header__subtitle">Motor de Cálculo Financiero — Ingeniería Económica</p>
+    </header>
+
+    <!-- ═══════════ TAB NAVIGATION ═══════════ -->
+    <nav class="tab-nav" role="tablist">
+      <button class="tab-btn active" data-tab="rates" role="tab" id="tab-rates">
+        <span class="tab-btn__icon">🔄</span>
+        <span class="tab-btn__label">Convertidor de Tasas</span>
+      </button>
+      <button class="tab-btn" data-tab="interest" role="tab" id="tab-interest">
+        <span class="tab-btn__icon">📊</span>
+        <span class="tab-btn__label">Interés</span>
+      </button>
+      <button class="tab-btn" data-tab="simulator" role="tab" id="tab-simulator">
+        <span class="tab-btn__icon">🏦</span>
+        <span class="tab-btn__label">Simulador de Préstamos</span>
+      </button>
+    </nav>
+
+    <!-- ═══════════ MAIN CONTENT ═══════════ -->
+    <main>
+
+      <!-- ──────── TAB 1: CONVERTIDOR DE TASAS ──────── -->
+      <section id="rates-section" class="tab-content active" role="tabpanel">
+        <div class="section-header">
+          <h2 class="section-header__title">🔄 Convertidor de Tasas de Interés</h2>
+          <p class="section-header__desc">Convierte entre tasas efectivas, nominales y periódicas al instante.</p>
+        </div>
+
+        <div class="section-grid">
+          <!-- Formulario -->
+          <div class="glass">
+            <h3 class="glass__title">
+              <span class="glass__title-icon">⚙️</span> Configuración
+            </h3>
+
+            <div class="form-group">
+              <label class="form-label" for="rate-from-type">Tasa Origen</label>
+              <select class="form-select" id="rate-from-type">
+                <option value="EA">Efectiva Anual (EA)</option>
+                <option value="MV">Mes Vencido (MV)</option>
+                <option value="MA">Mes Anticipado (MA)</option>
+                <option value="BV">Bimestre Vencido (BV)</option>
+                <option value="BA">Bimestre Anticipado (BA)</option>
+                <option value="TV">Trimestre Vencido (TV)</option>
+                <option value="TA">Trimestre Anticipado (TA)</option>
+                <option value="SV">Semestre Vencido (SV)</option>
+                <option value="SA">Semestre Anticipado (SA)</option>
+                <option value="NM">Nominal Mensual (NM)</option>
+                <option value="NB">Nominal Bimestral (NB)</option>
+                <option value="NT">Nominal Trimestral (NT)</option>
+                <option value="NS">Nominal Semestral (NS)</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="rate-input-value">Valor de la Tasa (%)</label>
+              <input class="form-input" type="number" id="rate-input-value" placeholder="Ej: 10" step="0.0001" min="0">
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="rate-to-type">Tasa Destino</label>
+              <select class="form-select" id="rate-to-type">
+                <option value="EA">Efectiva Anual (EA)</option>
+                <option value="MV" selected>Mes Vencido (MV)</option>
+                <option value="MA">Mes Anticipado (MA)</option>
+                <option value="BV">Bimestre Vencido (BV)</option>
+                <option value="BA">Bimestre Anticipado (BA)</option>
+                <option value="TV">Trimestre Vencido (TV)</option>
+                <option value="TA">Trimestre Anticipado (TA)</option>
+                <option value="SV">Semestre Vencido (SV)</option>
+                <option value="SA">Semestre Anticipado (SA)</option>
+                <option value="NM">Nominal Mensual (NM)</option>
+                <option value="NB">Nominal Bimestral (NB)</option>
+                <option value="NT">Nominal Trimestral (NT)</option>
+                <option value="NS">Nominal Semestral (NS)</option>
+              </select>
+            </div>
+
+            <button class="btn btn-primary" id="rate-convert-btn">
+              🔄 Convertir Tasa
+            </button>
+
+            <div class="error-msg" id="rate-error"></div>
+          </div>
+
+          <!-- Resultado -->
+          <div class="glass">
+            <h3 class="glass__title">
+              <span class="glass__title-icon">✨</span> Resultado
+            </h3>
+            <div class="result-display">
+              <div class="result-display__label" id="rate-result-label">Tasa convertida</div>
+              <div class="result-display__value" id="rate-result-value">—</div>
+              <div class="result-display__detail">Ingrese una tasa y presione convertir</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ──────── TAB 2: CALCULADORA DE INTERÉS ──────── -->
+      <section id="interest-section" class="tab-content" role="tabpanel">
+        <div class="section-header">
+          <h2 class="section-header__title">📊 Calculadora de Interés</h2>
+          <p class="section-header__desc">Calcula Valor Presente, Valor Futuro, Tasa o Períodos con interés simple o compuesto.</p>
+        </div>
+
+        <div class="section-grid">
+          <!-- Formulario -->
+          <div class="glass">
+            <h3 class="glass__title">
+              <span class="glass__title-icon">🧮</span> Parámetros
+            </h3>
+
+            <!-- Toggle Simple/Compuesto -->
+            <div class="form-group text-center">
+              <div class="toggle-group">
+                <button class="toggle-btn active" data-type="simple">Simple</button>
+                <button class="toggle-btn" data-type="compound">Compuesto</button>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="interest-solve-for">Variable a Calcular</label>
+              <select class="form-select" id="interest-solve-for">
+                <option value="vf">Valor Futuro (VF)</option>
+                <option value="vp">Valor Presente (VP)</option>
+                <option value="rate">Tasa de Interés (i)</option>
+                <option value="periods">Número de Períodos (n)</option>
+              </select>
+            </div>
+
+            <div class="form-group" id="interest-vp-group">
+              <label class="form-label" for="interest-vp">Valor Presente (VP)</label>
+              <input class="form-input" type="number" id="interest-vp" placeholder="Ej: 1000000" step="0.01" min="0">
+            </div>
+
+            <div class="form-group hidden" id="interest-vf-group">
+              <label class="form-label" for="interest-vf">Valor Futuro (VF)</label>
+              <input class="form-input" type="number" id="interest-vf" placeholder="Ej: 1100000" step="0.01" min="0">
+            </div>
+
+            <div class="form-group" id="interest-rate-group">
+              <label class="form-label" for="interest-rate">Tasa de Interés (%)</label>
+              <input class="form-input" type="number" id="interest-rate" placeholder="Ej: 10" step="0.0001" min="0">
+              <div class="form-hint">Tasa por período (ej: mensual, anual)</div>
+            </div>
+
+            <div class="form-group" id="interest-periods-group">
+              <label class="form-label" for="interest-periods">Número de Períodos (n)</label>
+              <input class="form-input" type="number" id="interest-periods" placeholder="Ej: 12" step="1" min="1">
+            </div>
+
+            <div class="form-group" id="interest-base-group">
+              <label class="form-label" for="interest-base">Base de Cálculo</label>
+              <select class="form-select" id="interest-base">
+                <option value="365">Racional (365 días)</option>
+                <option value="360">Comercial (360 días)</option>
+              </select>
+              <div class="form-hint">Solo aplica para interés simple cuando n está en días</div>
+            </div>
+
+            <button class="btn btn-primary" id="interest-calc-btn">
+              🧮 Calcular
+            </button>
+
+            <div class="error-msg" id="interest-error"></div>
+          </div>
+
+          <!-- Resultado -->
+          <div class="glass">
+            <h3 class="glass__title">
+              <span class="glass__title-icon">✨</span> Resultado
+            </h3>
+            <div class="result-display">
+              <div class="result-display__label" id="interest-result-label">Resultado</div>
+              <div class="result-display__value" id="interest-result-value">—</div>
+              <div class="result-display__detail">Complete los campos y presione calcular</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ──────── TAB 3: SIMULADOR DE PRÉSTAMOS ──────── -->
+      <section id="simulator-section" class="tab-content" role="tabpanel">
+        <div class="section-header">
+          <h2 class="section-header__title">🏦 Simulador de Préstamos</h2>
+          <p class="section-header__desc">Simula tu préstamo con tabla de amortización completa.</p>
+        </div>
+
+        <div class="section-grid">
+          <!-- Formulario -->
+          <div class="glass">
+            <h3 class="glass__title">
+              <span class="glass__title-icon">📋</span> Datos del Préstamo
+            </h3>
+
+            <div class="form-group">
+              <label class="form-label" for="sim-loan-amount">Monto del Préstamo ($)</label>
+              <input class="form-input" type="number" id="sim-loan-amount" placeholder="Ej: 10000000" step="1" min="1">
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="sim-interest-rate">Tasa de Interés (%)</label>
+                <input class="form-input" type="number" id="sim-interest-rate" placeholder="Ej: 10" step="0.0001" min="0">
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="sim-rate-type">Tipo de Tasa</label>
+                <select class="form-select" id="sim-rate-type">
+                  <option value="EA" selected>Efectiva Anual (EA)</option>
+                  <option value="MV">Mes Vencido (MV)</option>
+                  <option value="TV">Trimestre Vencido (TV)</option>
+                  <option value="SV">Semestre Vencido (SV)</option>
+                  <option value="NM">Nominal Mensual (NM)</option>
+                  <option value="NT">Nominal Trimestral (NT)</option>
+                  <option value="NS">Nominal Semestral (NS)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="sim-payment-freq">Frecuencia de Pago</label>
+                <select class="form-select" id="sim-payment-freq">
+                  <option value="monthly" selected>Mensual</option>
+                  <option value="bimonthly">Bimestral</option>
+                  <option value="quarterly">Trimestral</option>
+                  <option value="semiannual">Semestral</option>
+                  <option value="annual">Anual</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="sim-num-installments">Número de Cuotas</label>
+                <input class="form-input" type="number" id="sim-num-installments" placeholder="Ej: 12" step="1" min="1">
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="sim-annuity-type">Tipo de Anualidad</label>
+              <select class="form-select" id="sim-annuity-type">
+                <option value="due" selected>Vencida (Ordinaria)</option>
+                <option value="anticipated">Anticipada</option>
+              </select>
+            </div>
+
+            <button class="btn btn-primary" id="sim-calculate-btn">
+              🚀 Simular Préstamo
+            </button>
+
+            <div class="error-msg" id="sim-error"></div>
+          </div>
+
+          <!-- Panel de Resultados -->
+          <div class="glass hidden" id="sim-results-panel">
+            <h3 class="glass__title">
+              <span class="glass__title-icon">📊</span> Resultados
+            </h3>
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <!-- Tabla de Amortización -->
+        <div id="sim-amort-table" class="hidden mt-lg">
+          <!-- Populated by JS -->
+        </div>
+      </section>
+
+    </main>
+
+    <!-- ═══════════ FOOTER ═══════════ -->
+    <footer class="app-footer">
+      <p>FinCalc Engine — Motor de Cálculo Financiero</p>
+      <p>Ingeniería Económica · 2026</p>
+    </footer>
+
+  </div>
+
+  <!-- Scripts: cargados en orden, sin módulos ES para compatibilidad file:// -->
+  <script src="js/rates.js"></script>
+  <script src="js/interest.js"></script>
+  <script src="js/amortization.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
