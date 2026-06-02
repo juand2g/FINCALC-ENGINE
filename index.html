@@ -1,47 +1,249 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>FinCalc Engine — Motor de Cálculo Financiero</title>
-  <meta name="description" content="Simulador de préstamos, convertidor de tasas y calculadora de interés para Ingeniería Económica.">
+  <title>Simulador Crédito de Consumo — Universidad Distrital</title>
+  <meta name="description"
+    content="Simulador de crédito de consumo, convertidor de tasas y calculadora de interés. Facultad Tecnológica — Ingeniería Económica.">
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <link rel="stylesheet" href="css/styles.css">
 </head>
+
 <body>
   <div class="app-container">
 
-    <!-- ═══════════ HEADER ═══════════ -->
+    <!-- ═══════════ HEADER INSTITUCIONAL ═══════════ -->
     <header class="app-header">
-      <div class="app-header__icon">💹</div>
-      <h1 class="app-header__title">FinCalc Engine</h1>
-      <p class="app-header__subtitle">Motor de Cálculo Financiero — Ingeniería Económica</p>
+      <div class="app-header__logo">
+        <img src="assets/Escudo_UD.svg" alt="Escudo Universidad Distrital Francisco José de Caldas">
+      </div>
+      <div class="app-header__info">
+        <div class="app-header__university">
+          UNIVERSIDAD DISTRITAL
+          <small>Francisco José de Caldas</small>
+          <small>Acreditación Institucional de Alta Calidad</small>
+        </div>
+      </div>
+      <div class="app-header__titles">
+        <h1 class="app-header__title">Simulador Crédito de Consumo</h1>
+        <p class="app-header__subtitle">Facultad Tecnológica — INGENIERÍA ECONÓMICA</p>
+      </div>
     </header>
 
     <!-- ═══════════ TAB NAVIGATION ═══════════ -->
     <nav class="tab-nav" role="tablist">
-      <button class="tab-btn active" data-tab="rates" role="tab" id="tab-rates">
+      <button class="tab-btn tab-btn--primary active" data-tab="simulator" role="tab" id="tab-simulator">
+        <span class="tab-btn__icon">🏦</span>
+        <span class="tab-btn__label">Simulador de Crédito</span>
+        <span class="tab-btn__badge">Principal</span>
+      </button>
+      <button class="tab-btn" data-tab="rates" role="tab" id="tab-rates">
         <span class="tab-btn__icon">🔄</span>
         <span class="tab-btn__label">Convertidor de Tasas</span>
       </button>
       <button class="tab-btn" data-tab="interest" role="tab" id="tab-interest">
         <span class="tab-btn__icon">📊</span>
-        <span class="tab-btn__label">Interés</span>
-      </button>
-      <button class="tab-btn" data-tab="simulator" role="tab" id="tab-simulator">
-        <span class="tab-btn__icon">🏦</span>
-        <span class="tab-btn__label">Simulador de Préstamos</span>
+        <span class="tab-btn__label">Calculadora de Interés</span>
       </button>
     </nav>
 
     <!-- ═══════════ MAIN CONTENT ═══════════ -->
-    <main>
+    <main class="app-main">
 
-      <!-- ──────── TAB 1: CONVERTIDOR DE TASAS ──────── -->
-      <section id="rates-section" class="tab-content active" role="tabpanel">
+      <!-- ──────── TAB 1: SIMULADOR DE CRÉDITO (PRINCIPAL) ──────── -->
+      <section id="simulator-section" class="tab-content active" role="tabpanel">
+
+        <!-- === VISTA: FORMULARIO === -->
+        <div id="sim-form-view">
+          <div class="section-header">
+            <div class="section-header__text">
+              <h2>Simulador Crédito de Consumo</h2>
+              <p>Ingresa los datos requeridos para realizar la simulación.</p>
+            </div>
+          </div>
+
+          <div class="glass">
+            <!-- TIPO DE CRÉDITO -->
+            <div class="form-section">
+              <div class="form-section__title">Tipo de Crédito</div>
+              <div class="form-group">
+                <label class="form-label" for="sim-credit-type">Tipo de Crédito <span class="required">*</span></label>
+                <select class="form-select" id="sim-credit-type">
+                  <option value="">— Seleccione —</option>
+                  <option value="libranza">Libranza</option>
+                  <option value="personal" selected>Crédito personal (libre destino)</option>
+                  <option value="vehiculo">Crédito de vehículo</option>
+                  <option value="hipotecario">Crédito hipotecario</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- DATOS DEL PRÉSTAMO -->
+            <div class="form-section">
+              <div class="form-section__title">Datos del Préstamo</div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label" for="sim-loan-amount">Valor del Préstamo <span
+                      class="required">*</span></label>
+                  <div class="form-input-group">
+                    <input class="form-input" type="text" id="sim-loan-amount" placeholder="$ 0" inputmode="numeric">
+                    <span class="form-input-group__suffix"></span>
+                  </div>
+                  <div class="form-hint">Ingrese un valor en pesos</div>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="sim-num-installments">Número de Cuotas <span
+                      class="required">*</span></label>
+                  <div class="form-input-group">
+                    <input class="form-input" type="number" id="sim-num-installments" placeholder="Ej: 36" step="1"
+                      min="1" max="360">
+                    <span class="form-input-group__suffix">cuotas</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- TASA DE INTERÉS -->
+            <div class="form-section">
+              <div class="form-section__title">Tasa de Interés</div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label" for="sim-interest-rate">Tasa de Interés <span
+                      class="required">*</span></label>
+                  <div class="form-input-group">
+                    <input class="form-input" type="number" id="sim-interest-rate" placeholder="Ej: 26.70" step="0.01"
+                      min="0" max="100">
+                    <span class="form-input-group__suffix">%</span>
+                  </div>
+                  <div class="form-hint">Valor mayor a 0 y menor o igual a 100</div>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="sim-rate-type">Modalidad de la Tasa <span
+                      class="required">*</span></label>
+                  <select class="form-select" id="sim-rate-type">
+                    <option value="EA" selected>Efectivo anual (EA)</option>
+                    <option value="MV">Mes Vencido (MV)</option>
+                    <option value="MA">Mes Anticipado (MA)</option>
+                    <option value="TV">Trimestre Vencido (TV)</option>
+                    <option value="TA">Trimestre Anticipado (TA)</option>
+                    <option value="SV">Semestre Vencido (SV)</option>
+                    <option value="SA">Semestre Anticipado (SA)</option>
+                    <option value="NM">Nominal Mensual (NM)</option>
+                    <option value="NT">Nominal Trimestral (NT)</option>
+                    <option value="NS">Nominal Semestral (NS)</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <!-- FRECUENCIA DE PAGOS -->
+            <div class="form-section">
+              <div class="form-section__title">Frecuencia de Pagos</div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label" for="sim-payment-freq">Frecuencia del Pago <span
+                      class="required">*</span></label>
+                  <select class="form-select" id="sim-payment-freq">
+                    <option value="monthly" selected>Mensual</option>
+                    <option value="bimonthly">Bimestral</option>
+                    <option value="quarterly">Trimestral</option>
+                    <option value="semiannual">Semestral</option>
+                    <option value="annual">Anual</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="sim-annuity-type">Modalidad del Pago <span
+                      class="required">*</span></label>
+                  <select class="form-select" id="sim-annuity-type">
+                    <option value="due" selected>Mes vencido</option>
+                    <option value="anticipated">Mes anticipado</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <!-- SEGURO Y DATOS PERSONALES -->
+            <div class="form-section">
+              <div class="form-section__title">Seguro y Datos Personales</div>
+              <div class="form-row--3">
+                <div class="form-group">
+                  <label class="form-label" for="sim-insurance">¿Simular con Seguro? <span
+                      class="required">*</span></label>
+                  <select class="form-select" id="sim-insurance">
+                    <option value="no" selected>No</option>
+                    <option value="yes">Sí</option>
+                  </select>
+                </div>
+                <div class="form-group" id="sim-policy-group">
+                  <label class="form-label" for="sim-policy-type">Tipo de Póliza</label>
+                  <select class="form-select" id="sim-policy-type" disabled>
+                    <option value="individual">Póliza de seguro de vida individual</option>
+                    <option value="grupal">Póliza grupal</option>
+                  </select>
+                </div>
+                <div class="form-group" id="sim-gender-group">
+                  <label class="form-label" for="sim-gender">Género</label>
+                  <select class="form-select" id="sim-gender" disabled>
+                    <option value="F">Femenino</option>
+                    <option value="M">Masculino</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-group" id="sim-birthdate-group" style="max-width: 250px;">
+                <label class="form-label" for="sim-birthdate">Fecha de Nacimiento <span
+                    class="required">*</span></label>
+                <input class="form-input" type="date" id="sim-birthdate" disabled>
+              </div>
+            </div>
+
+            <button class="btn btn-primary" id="sim-calculate-btn">
+              🚀 Simular Crédito
+            </button>
+
+            <div class="error-msg" id="sim-error"></div>
+          </div>
+        </div>
+
+        <!-- === VISTA: RESULTADOS === -->
+        <div id="sim-results-view" class="hidden">
+          <div class="section-header">
+            <div class="section-header__text">
+              <h2>Resultados de la simulación</h2>
+              <p>Revisa el detalle de tu crédito simulado.</p>
+            </div>
+            <button class="btn-back" id="sim-new-btn">
+              ‹ Nueva simulación
+            </button>
+          </div>
+
+          <!-- Panel de resultados (renderizado por JS) -->
+          <div id="sim-results-panel"></div>
+
+          <!-- Toggle y tabla de amortización -->
+          <div id="sim-amort-section">
+            <button class="amort-toggle" id="sim-amort-toggle">
+              📋 Mostrar tabla de amortización
+            </button>
+            <div id="sim-amort-table" class="hidden"></div>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- ──────── TAB 2: CONVERTIDOR DE TASAS ──────── -->
+      <section id="rates-section" class="tab-content" role="tabpanel">
+        <div class="tools-notice">
+          <span class="tools-notice__icon">🔧</span>
+          <span>Herramienta complementaria — Convierte entre tasas efectivas, nominales y periódicas al instante.</span>
+        </div>
+
         <div class="section-header">
-          <h2 class="section-header__title">🔄 Convertidor de Tasas de Interés</h2>
-          <p class="section-header__desc">Convierte entre tasas efectivas, nominales y periódicas al instante.</p>
+          <div class="section-header__text">
+            <h2>🔄 Convertidor de Tasas de Interés</h2>
+            <p>Convierte entre tasas efectivas, nominales y periódicas al instante.</p>
+          </div>
         </div>
 
         <div class="section-grid">
@@ -115,11 +317,18 @@
         </div>
       </section>
 
-      <!-- ──────── TAB 2: CALCULADORA DE INTERÉS ──────── -->
+      <!-- ──────── TAB 3: CALCULADORA DE INTERÉS ──────── -->
       <section id="interest-section" class="tab-content" role="tabpanel">
+        <div class="tools-notice">
+          <span class="tools-notice__icon">🔧</span>
+          <span>Herramienta complementaria — Calcula Valor Presente, Valor Futuro, Tasa o Períodos.</span>
+        </div>
+
         <div class="section-header">
-          <h2 class="section-header__title">📊 Calculadora de Interés</h2>
-          <p class="section-header__desc">Calcula Valor Presente, Valor Futuro, Tasa o Períodos con interés simple o compuesto.</p>
+          <div class="section-header__text">
+            <h2>📊 Calculadora de Interés</h2>
+            <p>Calcula Valor Presente, Valor Futuro, Tasa o Períodos con interés simple o compuesto.</p>
+          </div>
         </div>
 
         <div class="section-grid">
@@ -198,99 +407,27 @@
         </div>
       </section>
 
-      <!-- ──────── TAB 3: SIMULADOR DE PRÉSTAMOS ──────── -->
-      <section id="simulator-section" class="tab-content" role="tabpanel">
-        <div class="section-header">
-          <h2 class="section-header__title">🏦 Simulador de Préstamos</h2>
-          <p class="section-header__desc">Simula tu préstamo con tabla de amortización completa.</p>
-        </div>
-
-        <div class="section-grid">
-          <!-- Formulario -->
-          <div class="glass">
-            <h3 class="glass__title">
-              <span class="glass__title-icon">📋</span> Datos del Préstamo
-            </h3>
-
-            <div class="form-group">
-              <label class="form-label" for="sim-loan-amount">Monto del Préstamo ($)</label>
-              <input class="form-input" type="number" id="sim-loan-amount" placeholder="Ej: 10000000" step="1" min="1">
-            </div>
-
-            <div class="form-row">
-              <div class="form-group">
-                <label class="form-label" for="sim-interest-rate">Tasa de Interés (%)</label>
-                <input class="form-input" type="number" id="sim-interest-rate" placeholder="Ej: 10" step="0.0001" min="0">
-              </div>
-
-              <div class="form-group">
-                <label class="form-label" for="sim-rate-type">Tipo de Tasa</label>
-                <select class="form-select" id="sim-rate-type">
-                  <option value="EA" selected>Efectiva Anual (EA)</option>
-                  <option value="MV">Mes Vencido (MV)</option>
-                  <option value="TV">Trimestre Vencido (TV)</option>
-                  <option value="SV">Semestre Vencido (SV)</option>
-                  <option value="NM">Nominal Mensual (NM)</option>
-                  <option value="NT">Nominal Trimestral (NT)</option>
-                  <option value="NS">Nominal Semestral (NS)</option>
-                </select>
-              </div>
-            </div>
-
-            <div class="form-row">
-              <div class="form-group">
-                <label class="form-label" for="sim-payment-freq">Frecuencia de Pago</label>
-                <select class="form-select" id="sim-payment-freq">
-                  <option value="monthly" selected>Mensual</option>
-                  <option value="bimonthly">Bimestral</option>
-                  <option value="quarterly">Trimestral</option>
-                  <option value="semiannual">Semestral</option>
-                  <option value="annual">Anual</option>
-                </select>
-              </div>
-
-              <div class="form-group">
-                <label class="form-label" for="sim-num-installments">Número de Cuotas</label>
-                <input class="form-input" type="number" id="sim-num-installments" placeholder="Ej: 12" step="1" min="1">
-              </div>
-            </div>
-
-            <div class="form-group">
-              <label class="form-label" for="sim-annuity-type">Tipo de Anualidad</label>
-              <select class="form-select" id="sim-annuity-type">
-                <option value="due" selected>Vencida (Ordinaria)</option>
-                <option value="anticipated">Anticipada</option>
-              </select>
-            </div>
-
-            <button class="btn btn-primary" id="sim-calculate-btn">
-              🚀 Simular Préstamo
-            </button>
-
-            <div class="error-msg" id="sim-error"></div>
-          </div>
-
-          <!-- Panel de Resultados -->
-          <div class="glass hidden" id="sim-results-panel">
-            <h3 class="glass__title">
-              <span class="glass__title-icon">📊</span> Resultados
-            </h3>
-            <!-- Populated by JS -->
-          </div>
-        </div>
-
-        <!-- Tabla de Amortización -->
-        <div id="sim-amort-table" class="hidden mt-lg">
-          <!-- Populated by JS -->
-        </div>
-      </section>
-
     </main>
 
     <!-- ═══════════ FOOTER ═══════════ -->
     <footer class="app-footer">
-      <p>FinCalc Engine — Motor de Cálculo Financiero</p>
-      <p>Ingeniería Económica · 2026</p>
+      <div class="app-footer__top">
+        <p><strong>Simulador Crédito de Consumo</strong> — Universidad Distrital Francisco José de Caldas</p>
+        <p>Facultad Tecnológica · Ingeniería Económica · 2026</p>
+      </div>
+      <div class="app-footer__credits">
+        <div class="app-footer__col">
+          <div class="app-footer__label">Docente</div>
+          <div class="app-footer__name">Edwing Oswaldo Berdugo Romero</div>
+        </div>
+        <div class="app-footer__col">
+          <div class="app-footer__label">Estudiantes</div>
+          <div class="app-footer__name">Duvan David Riaño Salazar</div>
+          <div class="app-footer__name">Jhonatan Camilo Perez Ochoa</div>
+          <div class="app-footer__name">Omar Santiago Díaz Ramirez</div>
+          <div class="app-footer__name">Juan Diego González García</div>
+        </div>
+      </div>
     </footer>
 
   </div>
@@ -299,6 +436,8 @@
   <script src="js/rates.js"></script>
   <script src="js/interest.js"></script>
   <script src="js/amortization.js"></script>
+  <script src="js/insurance.js"></script>
   <script src="js/app.js"></script>
 </body>
+
 </html>
