@@ -1,23 +1,35 @@
-# 📘 Guía de Uso — FinCalc Engine
+# 📘 Guía de Uso — Simulador de Crédito de Consumo
 
-**Motor de Cálculo Financiero para Ingeniería Económica**
+**Universidad Distrital Francisco José de Caldas**
+Facultad Tecnológica · Ingeniería Económica · 2026
+
+---
+
+## 🌐 Acceso en Línea
+
+> **👉 [https://juand2g.github.io/FINCALC-ENGINE/](https://juand2g.github.io/FINCALC-ENGINE/)**
+
+También puede usarse localmente sin conexión a internet.
 
 ---
 
 ## 📦 Requisitos
 
 - Un navegador web moderno (Chrome, Firefox o Edge)
-- **No requiere internet**
+- **No requiere internet** (funciona desde USB)
 - **No requiere instalar nada**
 
 ---
 
 ## 🚀 ¿Cómo abrir la aplicación?
 
-1. Abra la carpeta `SoftwareEconomia` en su computador (o desde la USB)
+### Opción 1: En línea
+Ingrese a **[juand2g.github.io/FINCALC-ENGINE](https://juand2g.github.io/FINCALC-ENGINE/)**
+
+### Opción 2: Local
+1. Abra la carpeta del proyecto en su computador (o desde la USB)
 2. Haga **doble clic** en el archivo `index.html`
 3. La aplicación se abrirá automáticamente en su navegador
-4. ¡Listo! Ya puede usar las tres herramientas
 
 > **Nota:** Si el archivo no se abre con doble clic, haga clic derecho → "Abrir con" → seleccione su navegador.
 
@@ -133,48 +145,64 @@ VF = VP × (1 + i)^n
 
 ---
 
-## 🏦 Herramienta 3: Simulador de Préstamos
+## 🏦 Simulador de Crédito (Herramienta Principal)
 
-Simula un préstamo con cuota fija y genera la tabla de amortización completa.
+Simula un crédito de consumo con cuota fija, seguro de vida opcional y tabla de amortización detallada.
 
 ### Pasos
 
-1. Ingrese el **Monto del Préstamo** en pesos (ej: `10000000` para $10M)
-2. Ingrese la **Tasa de Interés** en porcentaje (ej: `10`)
-3. Seleccione el **Tipo de Tasa** (ej: Efectiva Anual)
-4. Seleccione la **Frecuencia de Pago**:
+1. Seleccione el **Tipo de Crédito** (Libranza, Personal, Vehículo, Hipotecario)
+2. Ingrese el **Valor del Préstamo** en pesos (se formatea automáticamente)
+3. Ingrese el **Número de Cuotas**
+4. Ingrese la **Tasa de Interés** en porcentaje (ej: `26.70`)
+5. Seleccione la **Modalidad de la Tasa** (EA, MV, MA, BV, etc.)
+6. Seleccione la **Frecuencia del Pago**:
    - Mensual (12 pagos/año)
    - Bimestral (6 pagos/año)
    - Trimestral (4 pagos/año)
    - Semestral (2 pagos/año)
-   - Anual (1 pago/año)
-5. Ingrese el **Número de Cuotas**
-6. Seleccione el **Tipo de Anualidad**:
-   - **Vencida (Ordinaria):** La cuota se paga al final del período
-   - **Anticipada:** La cuota se paga al inicio del período
-7. Presione **🚀 Simular Préstamo**
+7. Seleccione la **Modalidad del Pago**:
+   - **Mes vencido:** La cuota se paga al final del período
+   - **Mes anticipado:** La cuota se paga al inicio del período
+8. *(Opcional)* Active **¿Simular con Seguro?** → `Sí`:
+   - Seleccione el **Tipo de Póliza** y el **Género**
+   - Ingrese la **Fecha de Nacimiento**
+9. Presione **🚀 Simular Crédito**
 
 ### Resultados que obtiene
 
-- **Valor Cuota:** Monto de cada cuota fija
-- **Total Pagado:** Suma de todas las cuotas
-- **Total Intereses:** Lo que paga de más por concepto de interés
-- **Tasa Periódica:** Tasa equivalente por período de pago
+El panel de resultados muestra 8 indicadores en tarjetas:
+
+| Indicador | Descripción |
+|---|---|
+| **Cuota Base** | Monto de la cuota sin seguro |
+| **Seguro de Vida** | Prima de seguro sobre saldo (si aplica) |
+| **Cuota Total** | Cuota base + seguro |
+| **N.° de Cuotas** | Cantidad total de pagos |
+| **Total a Pagar** | Suma de todas las cuotas + seguros |
+| **Total Intereses** | Lo que paga de más por concepto de interés |
+| **Tasa Periódica** | Tasa equivalente según frecuencia de pago |
+| **Tasa EA Equiv.** | Tasa Efectiva Anual equivalente |
 
 ### Tabla de Amortización
 
-La tabla muestra para cada período:
+Presione **📋 Mostrar tabla de amortización** para ver el desglose período a período:
 
 | Columna | Significado |
 |---------|-------------|
-| **Período** | Número de cuota (1, 2, 3...) |
-| **Saldo Inicial** | Lo que debe al inicio del período |
-| **Interés** | Lo que paga de interés en esa cuota |
-| **Abono Capital** | Lo que efectivamente abona a la deuda |
-| **Cuota** | Monto total del pago |
-| **Saldo Final** | Lo que queda debiendo después del pago |
+| **#** | Número de cuota |
+| **Cuota** | Monto total del pago (incluye seguro si aplica) |
+| **Capital** | Lo que abona efectivamente a la deuda |
+| **Interés** | Lo que paga de interés (resaltado en rojo) |
+| **Seguro** | Prima del seguro de vida (solo si se activó) |
+| **Saldo** | Lo que queda debiendo después del pago |
 
-> La fila **Total** al final suma los intereses, abonos y cuotas de todo el préstamo.
+### Seguro de Vida
+
+El seguro se calcula sobre el **saldo remanente** del crédito en cada período, utilizando tasas actuariales basadas en:
+- **Edad del solicitante** (rangos de 18 a 99 años)
+- **Género** (Masculino/Femenino)
+- **Tipo de póliza** (Individual o Grupo Deudores)
 
 ### Fórmula de la cuota (Anualidad Vencida)
 
@@ -191,21 +219,20 @@ Donde:
 
 ### Ejemplo completo
 
-> **Préstamo de $10.000.000 al 10% EA, pagadero mensualmente en 12 cuotas:**
+> **Crédito de Libranza de $10.000.000 al 26.70% EA, mensual, 36 cuotas con seguro:**
 >
-> - Monto: `10000000`
-> - Tasa: `10`
-> - Tipo de Tasa: `Efectiva Anual (EA)`
-> - Frecuencia: `Mensual`
-> - Cuotas: `12`
-> - Tipo de Anualidad: `Vencida`
+> - Tipo de Crédito: `Libranza`
+> - Valor: `$ 10.000.000`
+> - Cuotas: `36`
+> - Tasa: `26.70` — Modalidad: `EA`
+> - Frecuencia: `Mensual` — Modalidad: `Mes vencido`
+> - Seguro: `Sí` — Género: `Masculino` — Nacimiento: `1995-06-15`
 >
 > **Resultados:**
-> - Tasa periódica mensual: `0.7974%`
-> - Cuota mensual: `$877.155,45`
-> - Total pagado: `$10.525.865,37`
-> - Total intereses: `$525.865,37`
-> - Saldo final: `$0,00` ✓
+> - Cuota base: `$ 473.246`
+> - Seguro de vida: variable según saldo
+> - Total a pagar: suma de cuotas + seguros
+> - Saldo final: `$0` ✓
 
 ---
 
@@ -250,4 +277,16 @@ Donde:
 
 ---
 
-*FinCalc Engine — Ingeniería Económica © 2026*
+## 👥 Créditos
+
+**Docente:** Edwing Oswaldo Berdugo Romero
+
+**Estudiantes:**
+- Duvan David Riaño Salazar
+- Jhonatan Camilo Perez Ochoa
+- Omar Santiago Díaz Ramirez
+- Juan Diego González García
+
+---
+
+*Universidad Distrital Francisco José de Caldas — Facultad Tecnológica — Ingeniería Económica © 2026*
